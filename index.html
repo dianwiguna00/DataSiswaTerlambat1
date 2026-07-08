@@ -39,6 +39,13 @@ button{
     cursor:pointer;
 }
 
+/* Container scroll */
+.table-container{
+    overflow:auto;
+    max-width:100%;
+    max-height:80vh;
+}
+
 table{
     border-collapse:collapse;
     width:auto;
@@ -51,9 +58,13 @@ td{
     white-space:nowrap;
 }
 
+/* Header terkunci */
 th{
     background:#0d6efd;
     color:white;
+    position:sticky;
+    top:0;
+    z-index:10;
 }
 
 .nama{
@@ -61,6 +72,24 @@ th{
     padding-left:15px;
     width:auto;
     font-size:18px;
+}
+
+/* Kolom No terkunci */
+.sticky-no{
+    position:sticky;
+    left:0;
+    background:white;
+    z-index:5;
+}
+
+/* Perpotongan header dan kolom No */
+th.sticky-no{
+    position:sticky;
+    left:0;
+    top:0;
+    background:#0d6efd;
+    color:white;
+    z-index:20;
 }
 
 .t{
@@ -137,12 +166,13 @@ Simpan
 📥 Download
 </button>
 </div>
-
+<div style="overflow:auto">
+<div class="table-container">
 <table>
 
 <thead>
 <tr>
-<th>No</th>
+<th class="sticky-no">No</th>
 <th>NIS</th>
 <th>Nama</th>
 <th>L/P</th>
@@ -153,7 +183,8 @@ Simpan
 <tbody id="tbody"></tbody>
 
 </table>
-
+</div>
+</div>
 <script>
 
 const API = "https://script.google.com/macros/s/AKfycbwP3qz8mEfVRCCr8fWw_UR83fuCuIFRo7-Zkg2jbmhw6V-BMccb-85tz6Q8ot9Rod09sg/exec";
@@ -181,7 +212,7 @@ async function loadSiswa(){
 
     }catch(err){
 
-        Android.showToast("Gagal...");
+        alert("Gagal mengambil data siswa");
 
     }
 }
@@ -195,7 +226,7 @@ function render(){
         html += `
         <tr>
 
-        <td>${s.no}</td>
+        <td class="sticky-no">${s.no}</td>
 
         <td>${s.nis}</td>
 
@@ -282,7 +313,9 @@ async function downloadCSV(){
 
     if(!kelas){
 
-        Android.showToast("Gagal...");
+        alert(
+            "Pilih kelas terlebih dahulu"
+        );
 
         return;
     }
@@ -310,7 +343,9 @@ async function downloadCSV(){
 
     }catch(err){
 
-        Android.showToast("Gagal...");
+        alert(
+            "Gagal mengunduh rekap"
+        );
 
     }
 
